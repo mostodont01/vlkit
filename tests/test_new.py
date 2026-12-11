@@ -41,12 +41,13 @@ def test_refuses_non_empty_folder(tmp_path, capsys):
 
 
 @pytest.mark.skipif(not shutil.which("uv"), reason="needs uv")
-def test_generated_app_passes_its_own_tests(tmp_path):
-    assert main(["new", "demo-app", "--dir", str(tmp_path), "--vlkit-path", str(ROOT),
+@pytest.mark.parametrize("name", ["demo-app", "test-app"])  # test-app: clashes with tests/test_app.py
+def test_generated_app_passes_its_own_tests(tmp_path, name):
+    assert main(["new", name, "--dir", str(tmp_path), "--vlkit-path", str(ROOT),
                  "--no-git"]) == 0
     env = {**os.environ, "QT_QPA_PLATFORM": "offscreen"}
     env.pop("VIRTUAL_ENV", None)
-    r = subprocess.run(["uv", "run", "pytest", "-q"], cwd=tmp_path / "demo-app", env=env,
+    r = subprocess.run(["uv", "run", "pytest", "-q"], cwd=tmp_path / name, env=env,
                        capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "6 passed" in r.stdout
