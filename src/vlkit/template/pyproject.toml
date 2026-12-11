@@ -1,0 +1,25 @@
+[project]
+name = "__NAME__"
+version = "0.1.0"
+description = "__DESCRIPTION__"
+readme = "README.md"
+authors = [{ name = "mostodont01" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["pyside6>=6.8", "vlkit"]
+
+[project.scripts]
+__NAME__ = "__PKG__:main"
+
+[tool.uv.sources]
+__VLKIT_SOURCE__
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-qt>=4.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+module VLKit
+singleton Theme 1.0 Theme.qml
+VWindow 1.0 VWindow.qml
+VButton 1.0 VButton.qml
+VTextField 1.0 VTextField.qml
+VPanel 1.0 VPanel.qml
+VLabel 1.0 VLabel.qml
+Toast 1.0 Toast.qml
